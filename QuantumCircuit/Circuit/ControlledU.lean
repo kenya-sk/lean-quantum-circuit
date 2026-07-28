@@ -85,7 +85,21 @@ private theorem scalarPhase_mul (z : Circle) (V : U2) :
     simp [scalarPhase, circleDiagonal, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.smul_apply]
 
-/-! ## The A-B-C decomposition -/
+/-! ## The A-B-C decomposition
+
+For the Euler decomposition
+`U = z • (Rz α * Ry β * Rz γ)`, the factors `A`, `B`, and `C` below are
+chosen to satisfy
+
+* `A * B * C = 1`, and
+* `z • (A * X * B * X * C) = U`.
+
+These identities turn the control bit into a branch implemented by two CNOTs.
+When the control is `false`, neither `X` is applied and the target sees the
+identity `A * B * C`. When the control is `true`, both `X` gates are applied,
+the target sees the phase-free part `A * X * B * X * C`, and `phaseOnControl z`
+restores the determinant phase.
+-/
 
 /-- The global phase selected by the Euler decomposition of `U`. -/
 noncomputable def controlledUPhase (U : U2) : Circle :=

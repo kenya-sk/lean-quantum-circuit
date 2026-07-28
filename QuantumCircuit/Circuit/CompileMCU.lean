@@ -5,11 +5,33 @@ import QuantumCircuit.Circuit.ControlledU
 /-!
 # Ancilla-free compilation of multi-controlled unitaries
 
-Positive controls are eliminated recursively without ancillary wires.  For two
-or more controls we select the first control `b` and call the remaining list
-`R`; control order is semantically irrelevant.  In chronological order the
-five stages are controlled-`V`, `R`-controlled `X`, controlled-`V⁻¹`, the
-same `R`-controlled `X`, and `R`-controlled `V`, where `V² = U`.
+Positive controls are eliminated recursively without ancillary wires.  With no
+controls, `U` is emitted as an ordinary one-qubit gate; with one control, the
+two-CNOT A-B-C compiler is used.
+
+For two or more controls, select the first control `b` and call the remaining
+list `R`; control order is semantically irrelevant.  Choose a unitary square
+root `V` with `V² = U`, then emit the following five stages in chronological
+order:
+
+1. apply `V` to the target, controlled by `b`;
+2. apply `X` to `b`, controlled by every wire in `R`;
+3. apply `V⁻¹` to the target, controlled by the current value of `b`;
+4. repeat the `R`-controlled `X`, restoring `b`;
+5. apply `V` to the target, controlled by every wire in `R`.
+
+If `R` is not fully enabled, stages 2, 4, and 5 do nothing, while stages 1 and
+3 either both do nothing or cancel as `V⁻¹V = 1`.  If `R` is fully enabled
+but `b` was initially false, the two controlled `X` gates temporarily enable
+stage 3 and stages 3 and 5 cancel as `VV⁻¹ = 1`.  Only when `b` and every
+control in `R` are initially true does stage 1 apply `V`, stage 3 get disabled
+by the temporary toggle of `b`, and stage 5 apply the second `V`, giving
+`V² = U`.  The two toggles always restore `b`.
+
+Every gate controlled by `R` has one fewer control than the original gate, so
+the construction recurses on the control-list length.  Arbitrary negative
+controls are first converted to positive controls by the surrounding
+normalization pass.
 -/
 
 namespace QuantumCircuit
