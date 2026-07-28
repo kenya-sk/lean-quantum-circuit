@@ -25,15 +25,25 @@ results include:
 See [Gate decomposition](docs/gate-decomposition.md) for the mathematical
 conventions, public API, implementation outline, and current limitations.
 
+### Clifford+T approximation
+
+The approximation development adds a finite `H`/`T`/CNOT circuit language,
+single-qubit projective density, error-budgeted compilation, and
+kernel-checkable approximation certificates. See
+[Clifford+T approximation](docs/clifford-t-approximation.md) for the metric,
+theorem statements, proof architecture, and Lean API.
+
 ## Repository structure
 
 | Path | Purpose |
 | --- | --- |
 | `QuantumCircuit/Basic.lean` | Unitary matrices and chronological products |
 | `QuantumCircuit/PhaseEq.lean` | Equality up to global phase |
+| `QuantumCircuit/Approximation.lean` | Operator-norm approximation up to global phase |
 | `QuantumCircuit/Matrix/` | Two-level matrices, Givens rotations, and factorization |
 | `QuantumCircuit/Circuit/` | Circuit syntax, semantics, and verified compilers |
 | `QuantumCircuit/Verification.lean` | Verifiers and certificate types |
+| `QuantumCircuit/ApproximationVerification.lean` | Clifford+T approximation certificates |
 | `QuantumCircuit/Tests.lean` | Theorem-level regression tests |
 
 The current public import surface is:

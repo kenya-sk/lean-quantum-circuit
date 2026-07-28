@@ -212,11 +212,14 @@ does not provide a numerical synthesis engine.
 
 ## Current scope
 
-The development does not currently address:
+The exact-synthesis development in this document does not address:
 
 - gate-count optimization;
 - hardware topology;
-- approximation over finite gate sets such as Clifford+T; or
 - floating-point verification.
+
+Approximation over the finite Clifford+T gate set is implemented as a
+separate compiler layer and is described in
+[Clifford+T approximation](clifford-t-approximation.md).
 
 CNOT gates may connect any two distinct wires.
