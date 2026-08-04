@@ -1,5 +1,6 @@
 import QuantumCircuit.Basic
 import QuantumCircuit.PhaseEq
+import QuantumCircuit.Approximation
 import QuantumCircuit.Matrix.TwoLevel
 import QuantumCircuit.Matrix.Givens
 import QuantumCircuit.Matrix.Factorization
@@ -10,6 +11,10 @@ import QuantumCircuit.Circuit.Syntax
 import QuantumCircuit.Circuit.Rotations
 import QuantumCircuit.Circuit.EulerZYZ
 import QuantumCircuit.Circuit.Semantics
+import QuantumCircuit.Circuit.CliffordT
+import QuantumCircuit.Circuit.ApproximationEmbedding
+import QuantumCircuit.Circuit.CliffordTDensityAlgebra
+import QuantumCircuit.Circuit.CliffordTDensity
 import QuantumCircuit.Circuit.CompileRotation
 import QuantumCircuit.Circuit.CompileTwoLevel
 import QuantumCircuit.Circuit.GrayPath
@@ -18,7 +23,10 @@ import QuantumCircuit.Circuit.UnitarySqrt
 import QuantumCircuit.Circuit.ControlledU
 import QuantumCircuit.Circuit.CompileMCU
 import QuantumCircuit.Circuit.Universality
+import QuantumCircuit.Circuit.CompileCliffordT
+import QuantumCircuit.Circuit.ApproximateUniversality
 import QuantumCircuit.Verification
+import QuantumCircuit.ApproximationVerification
 import QuantumCircuit.Tests
 
 /-! The public import surface for the quantum-circuit synthesis development. -/

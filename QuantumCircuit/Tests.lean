@@ -1,6 +1,10 @@
 import QuantumCircuit.Matrix.QubitFactorization
 import QuantumCircuit.Circuit.ControlledU
+import QuantumCircuit.Circuit.CliffordT
+import QuantumCircuit.Circuit.CliffordTDensity
+import QuantumCircuit.Circuit.ApproximateUniversality
 import QuantumCircuit.Verification
+import QuantumCircuit.ApproximationVerification
 
 /-!
 # Theorem-level regression tests
@@ -182,5 +186,34 @@ example {n : ℕ} (hn : 1 ≤ n) (U : UMat (Basis n)) :
 example {n : ℕ} (hn : 1 ≤ n) (U : UMat (Basis n)) :
     verifyRotationUpToPhase U (synthesizeRotation hn U) = true :=
   verify_synthesizeRotation_upToPhase hn U
+
+/-- Hadamard is an involution in the public Clifford+T gate API. -/
+example : hadamard ^ 2 = (1 : U2) :=
+  hadamard_sq
+
+/-- Eight applications of `T` are exactly the identity. -/
+example : tGate ^ 8 = (1 : U2) :=
+  tGate_pow_eight
+
+/-- The public one-qubit density theorem produces an approximating `H`/`T` word. -/
+example (U : U2) {ε : ℝ} (hε : 0 < ε) :
+    ∃ word : HTWord,
+      ApproxPhaseEq ε (denoteHTWord word) U :=
+  exists_htWord_approx U hε
+
+/-- Top-level Clifford+T synthesis meets every positive requested tolerance. -/
+example {n : ℕ} (hn : 1 ≤ n) (U : UMat (Basis n))
+    (ε : ℝ) (hε : 0 < ε) :
+    ApproxPhaseEq ε
+      (denoteCliffordTCircuit (synthesizeCliffordT hn U ε hε))
+      U :=
+  synthesizeCliffordT_correct_upToPhase hn U ε hε
+
+/-- The logical verifier accepts every synthesized Clifford+T approximation. -/
+example {n : ℕ} (hn : 1 ≤ n) (U : UMat (Basis n))
+    (ε : ℝ) (hε : 0 < ε) :
+    verifyCliffordTApproximation U ε
+      (synthesizeCliffordT hn U ε hε) = true :=
+  verify_synthesizeCliffordT hn U ε hε
 
 end QuantumCircuit.Tests
